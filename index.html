@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>まるごとAI顧問｜毎月くり返している手作業を、AIに任せられるように</title>
+<meta name="description" content="請求書づくり、月次の集計、会計ソフトへの入力。毎月くり返している手作業を、AIに任せられる形にします。まずは60分の無料診断から。">
+<meta property="og:title" content="まるごとAI顧問">
+<meta property="og:description" content="毎月くり返している手作業を、AIに任せられるようにします。まずは60分の無料診断から。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14233c;--ink2:#465269;--mute:#7c8798;--rule:#e3e7ee;--bg:#f6f7f9;--blue:#1f6fe5;--warm:#b4530f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;color:var(--ink);background:#fff;line-height:1.7;
+ font-feature-settings:'palt';-webkit-text-size-adjust:100%}
+h1,h2,h3,p,li,label{word-break:auto-phrase;text-wrap:pretty}
+em{font-style:normal;color:var(--blue)}
+.w{max-width:680px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;border-bottom:1px solid var(--rule)}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:17px}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:12px;
+ padding:14px 22px;font-size:16px;font-family:inherit;cursor:pointer;text-align:center}
+.btn.s{padding:9px 14px;font-size:14px;border-radius:10px}
+.btn.wide{display:block;width:100%;padding:17px;font-size:17px}
+section{padding:52px 0}
+section.g{background:var(--bg)}
+.k{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.06em;margin-bottom:10px}
+h1{font-size:clamp(27px,7.4vw,44px);font-weight:900;line-height:1.38;text-wrap:balance}
+h2{font-size:clamp(23px,6.2vw,30px);font-weight:900;line-height:1.45;text-wrap:balance}
+.lead{font-size:17px;color:var(--ink2);margin-top:16px}
+.hero{padding:44px 0 52px}
+.hero .btn{margin-top:26px}
+.sm{font-size:13px;color:var(--mute);margin-top:10px}
+.vid{margin:28px auto 0;max-width:330px;border-radius:18px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 40px rgba(20,35,60,.12);background:#000}
+.vid video{display:block;width:100%;aspect-ratio:9/16}
+.grp{margin-top:26px}
+.grp h3{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.ck{display:grid;gap:8px}
+.ck label{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;background:#fff;border:1.5px solid var(--rule);border-radius:12px;
+ padding:13px 14px;font-size:16px;font-weight:500;cursor:pointer;line-height:1.55}
+.ck input{appearance:none;width:24px;height:24px;border:2px solid #b9c2d0;border-radius:6px;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--blue);border-color:var(--blue)}
+.ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translateY(-1px)}
+.ck label:has(input:checked){border-color:var(--blue)}
+.cnt{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(20,35,60,.25)}
+.cnt b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.cnt span{font-size:14px}
+.steps{display:grid;gap:0;margin-top:26px;position:relative}
+.steps li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:24px;position:relative}
+.steps li::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--rule)}
+.steps li:last-child::before{display:none}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block;font-size:18px;font-weight:700}
+.steps p{font-size:15px;color:var(--ink2)}
+.steps small{font-size:13px;font-weight:700;color:var(--blue)}
+dl{margin-top:22px;display:grid;gap:10px}
+dl div{border:1px solid var(--rule);border-radius:12px;padding:16px 16px 14px;background:#fff}
+dt{font-weight:700;font-size:16px;padding-left:26px;position:relative}
+dt::before{content:"Q";position:absolute;left:0;color:var(--blue);font-weight:900}
+dd{font-size:15px;color:var(--ink2);margin-top:6px}
+form{display:grid;gap:16px;margin-top:24px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:700}
+form label span{font-weight:500;color:var(--mute);font-size:13px}
+input[type=text],input[type=email],textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid #c9d1dc;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+textarea{min-height:92px;resize:vertical}
+.picked{font-size:14px;color:var(--ink2);background:#fff;border:1px dashed #c9d1dc;border-radius:10px;padding:12px 14px}
+.done{display:none;background:#fff;border:1.5px solid var(--blue);border-radius:14px;padding:22px;margin-top:24px}
+.done b{font-size:19px}
+.hp{position:absolute;left:-9999px}
+footer{padding:34px 0 60px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="logo">まるごとAI顧問</span><a class="btn s" href="#apply">無料診断を申し込む</a></div></header>
+
+<section class="hero"><div class="w">
+  <p class="k">中小企業の、毎月の事務に</p>
+  <h1>毎月くり返している手作業を、<em>AIに任せられる</em>ようにします。</h1>
+  <p class="lead">むずかしい設定はこちらで済ませ、社員のみなさんに使い方をお教えし、任せられる仕事を毎月1つずつ作っていきます。</p>
+  <a class="btn" href="#check">自社に当てはまる作業を確かめる</a>
+  <div class="vid"><video src="v/d01_invoice.mp4" controls playsinline preload="metadata" poster="v/d01_invoice.jpg"></video></div>
+  <p class="sm" style="text-align:center">請求書づくりの例（40秒）。画面の中の会社名・人名・数字は、すべて見本のデータです。</p>
+</div></section>
+
+<section class="g" id="check"><div class="w">
+  <p class="k">チェックシート</p>
+  <h2>その作業、<em>AIに任せられる</em>かもしれません</h2>
+  <p class="lead">毎月くり返している作業に、✓を付けてください。どれも、実際にAIに任せられる形にしてきた仕事です。</p>
+  <div id="groups"></div>
+  <div class="cnt"><span>✓の数　<b id="n">0</b></span><a class="btn s" href="#apply">無料診断へ</a></div>
+</div></section>
+
+<section><div class="w">
+  <p class="k">はじめ方</p>
+  <h2>まずは<em>60分の無料診断</em>から</h2>
+  <ol class="steps">
+    <li><i>1</i><div><small>無料・オンライン・60分</small><b>無料診断</b><p>ご準備は要りません。ふだんのお仕事を伺い、AIに任せられそうな仕事を一覧にしてお渡しします。</p></div></li>
+    <li><i>2</i><div><small>無料診断のあと</small><b>ご提案</b><p>最初に任せる作業と、1か月の進め方をお出しします。</p></div></li>
+    <li><i>3</i><div><small>ご契約後</small><b>最初の1か月</b><p>初期設定・全員向けの研修・最初の1つまで。続けるかどうかは、そのあとで決めていただけます。</p></div></li>
+  </ol>
+</div></section>
+
+<section class="g"><div class="w">
+  <p class="k">よくあるご質問</p>
+  <h2>よく伺うことに、先にお答えします</h2>
+  <dl>
+    <div><dt>パソコンが苦手な社員が多いのですが</dt><dd>大丈夫です。研修は、ご自身のふだんの仕事を題材にします。パソコンが苦手だった方が、資料作成までできるようになった例があります。</dd></div>
+    <div><dt>何を頼めばよいのか分かりません</dt><dd>決めていただかなくて大丈夫です。お仕事を伺い、任せられそうな作業をこちらからご提案します。</dd></div>
+    <div><dt>AIは間違えませんか</dt><dd>間違えることがあります。自信のない所を「要確認」と示すなど、人が確かめやすい形でお渡しします。</dd></div>
+    <div><dt>社内の情報を預けても大丈夫ですか</dt><dd>秘密保持契約を結び、お預かりした情報は本サービスの提供だけに使います。</dd></div>
+    <div><dt>途中でやめられますか</dt><dd>最初の1か月だけで終えられます。続ける場合は3か月ごとの更新です。お渡ししたものは、やめたあともお使いいただけます。</dd></div>
+  </dl>
+</div></section>
+
+<section id="apply"><div class="w">
+  <p class="k">無料診断のお申し込み</p>
+  <h2>60分で、<em>「AIに任せられる仕事」の一覧</em>をお渡しします</h2>
+  <p class="lead">オンラインで、ふだんのお仕事の様子を伺います。ご契約の必要はありません。2営業日以内に、日程のご連絡を差し上げます。</p>
+  <form id="f" novalidate>
+    <label>会社名<input type="text" name="company" required autocomplete="organization"></label>
+    <label>お名前<input type="text" name="name" required autocomplete="name"></label>
+    <label>メールアドレス<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+    <label>気になっている作業 <span>（任意）チェックシートで選んだ物は、下に自動で入ります</span><textarea name="memo"></textarea></label>
+    <div class="picked" id="picked">チェックシートで選んだ作業：まだありません</div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn wide" type="submit">無料診断を申し込む</button>
+    <p class="sm" id="err" style="color:#b4530f;display:none"></p>
+    <p class="sm">ご入力いただいた内容は、無料診断のご連絡だけに使います。</p>
+  </form>
+  <div class="done" id="done"><b>お申し込みありがとうございます。</b><p style="margin-top:8px;color:var(--ink2)">2営業日以内に、ご入力のメールアドレスへ日程のご連絡を差し上げます。</p></div>
+</div></section>
+
+<footer><div class="w">
+  <p>まるごとAI顧問　｜　運営：T&amp;W合同会社　担当：代表社員 加藤 大雅</p>
+  <p>お問い合わせ：<a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a></p>
+  <p style="margin-top:8px">動画の音声：VOICEVOX:玄野武宏</p>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+const GROUPS = [
+ ['お金・経理', ['請求書を、毎月手で作っている','請求書と入金や会計のデータを、目で突き合わせている','経費の精算を、紙やExcelで集めている','銀行の明細を見ながら、会計ソフトに手で入力している','給与計算のために、勤怠を手で集計している']],
+ ['数字・報告', ['売上を、店舗や担当ごとにExcelでまとめ直している','月次の会議資料を、毎月いちから作り直している','銀行や本部への提出物を、毎月そろえている','在庫や予約の数字を、いくつもの表から拾っている']],
+ ['連絡・記録', ['会議の議事録を、手で書いている','メールで来た依頼を、別の表に書き写している','予定を、いくつものカレンダーや表に二重に入れている','メールの添付ファイルを、手でフォルダに分けている']],
+ ['現場・人', ['現場の写真に、1枚ずつ名前を付けている','予定表を、紙やホワイトボードに書き写している','商品や品番の台帳を、いくつもの場所で手で合わせている','応募書類を、1枚ずつ読んで選考している']],
+];
+const g = document.getElementById('groups');
+GROUPS.forEach(([name, items]) => {
+  const d = document.createElement('div'); d.className = 'grp';
+  d.innerHTML = `<h3>${name}</h3><div class="ck">` + items.map(t => `<label><input type="checkbox" value="${t}"><span>${t}</span></label>`).join('') + '</div>';
+  g.appendChild(d);
+});
+const picked = () => [...document.querySelectorAll('.ck input:checked')].map(i => i.value);
+g.addEventListener('change', () => {
+  const p = picked();
+  document.getElementById('n').textContent = p.length;
+  document.getElementById('picked').textContent = 'チェックシートで選んだ作業：' + (p.length ? p.join('／') : 'まだありません');
+});
+const C = window.FORM_CONFIG || {};
+const src = new URLSearchParams(location.search).get('from') || '';
+document.getElementById('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById('err');
+  const v = k => f.elements[k].value.trim();
+  if (v('website')) return;                       // 機械による送信よけ
+  if (!v('company') || !v('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) {
+    err.textContent = '会社名・お名前・メールアドレスをご確認ください。'; err.style.display = 'block'; return;
+  }
+  const memo = [v('memo'), picked().length ? '【チェックした作業】' + picked().join('／') : '', src ? '【きっかけ】' + src : ''].filter(Boolean).join('\n');
+  const done = () => { f.style.display = 'none'; document.getElementById('done').style.display = 'block'; };
+  if (C.action && C.fields) {                      // Googleフォームへそのまま送る
+    const b = new URLSearchParams();
+    b.set(C.fields.company, v('company')); b.set(C.fields.name, v('name')); b.set(C.fields.email, v('email')); b.set(C.fields.memo, memo);
+    fetch(C.action, {method: 'POST', mode: 'no-cors', body: b}).then(done).catch(() => {
+      err.textContent = '送信できませんでした。お手数ですが、下のメールアドレスへご連絡ください。'; err.style.display = 'block'; });
+  } else {                                         // フォーム未設定のあいだはメールで受ける
+    location.href = 'mailto:taiga.kato@tandw-llc.com?subject=' + encodeURIComponent('無料診断の申し込み（' + v('company') + '）')
+      + '&body=' + encodeURIComponent(`会社名：${v('company')}\nお名前：${v('name')}\nメール：${v('email')}\n\n${memo}`);
+  }
+});
+</script>
+</body>
+</html>
