@@ -3,38 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>まるごとAI顧問｜毎月くり返している手作業を、AIに任せられるように</title>
+<title>マルゴトAI顧問｜毎月くり返している手作業を、AIに任せられるように</title>
 <meta name="description" content="請求書づくり、月次の集計、会計ソフトへの入力。毎月くり返している手作業を、AIに任せられる形にします。まずは60分の無料診断から。">
-<meta property="og:title" content="まるごとAI顧問">
+<meta property="og:title" content="マルゴトAI顧問">
 <meta property="og:description" content="毎月くり返している手作業を、AIに任せられるようにします。まずは60分の無料診断から。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14233c;--ink2:#465269;--mute:#7c8798;--rule:#e3e7ee;--bg:#f6f7f9;--blue:#1f6fe5;--warm:#b4530f}
+:root{--ink:#14233c;--ink2:#3e4b61;--mute:#5a6577;--rule:#dde2ea;--bg:#f6f7f5;--blue:#1a61cc;--blue-d:#154fa6;--warm:#b4530f}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;color:var(--ink);background:#fff;line-height:1.7;
- font-feature-settings:'palt';-webkit-text-size-adjust:100%}
+::selection{background:#dbeafe;color:var(--ink)}
+body{font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;color:var(--ink);background:#fff;line-height:1.72;
+ font-feature-settings:'palt';-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,li,label{word-break:auto-phrase;text-wrap:pretty}
 em{font-style:normal;color:var(--blue)}
-.w{max-width:680px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;border-bottom:1px solid var(--rule)}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-weight:900;font-size:17px}
-.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:12px;
- padding:14px 22px;font-size:16px;font-family:inherit;cursor:pointer;text-align:center}
-.btn.s{padding:9px 14px;font-size:14px;border-radius:10px}
+.w{max-width:760px;margin:0 auto;padding:0 22px}
+.w-hero{max-width:980px;margin:0 auto;padding:0 22px}
+header{padding:18px 0;border-bottom:1px solid var(--rule);background:#fff}
+header .w-hero{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:18px;letter-spacing:-.01em}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;border-radius:10px;
+ padding:14px 24px;font-size:16px;font-family:inherit;cursor:pointer;text-align:center;transition:background-color .15s ease}
+.btn:hover{background:var(--blue-d)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn.s{padding:9px 16px;font-size:14px;border-radius:8px}
 .btn.wide{display:block;width:100%;padding:17px;font-size:17px}
-section{padding:52px 0}
-section.g{background:var(--bg)}
-.k{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.06em;margin-bottom:10px}
-h1{font-size:clamp(27px,7.4vw,44px);font-weight:900;line-height:1.38;text-wrap:balance}
-h2{font-size:clamp(23px,6.2vw,30px);font-weight:900;line-height:1.45;text-wrap:balance}
-.lead{font-size:17px;color:var(--ink2);margin-top:16px}
-.hero{padding:44px 0 52px}
+section{padding:64px 0}
+section.g{background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.k{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.04em;margin-bottom:8px}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:900;line-height:1.32;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(23px,3.4vw,31px);font-weight:900;line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
+.lead{font-size:17px;color:var(--ink2);margin-top:16px;max-width:58ch}
+.hero{padding:52px 0 60px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,330px);gap:44px;align-items:center}
 .hero .btn{margin-top:26px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2);font-weight:700;list-style:none}
 .sm{font-size:13px;color:var(--mute);margin-top:10px}
-.vid{margin:28px auto 0;max-width:330px;border-radius:18px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 40px rgba(20,35,60,.12);background:#000}
+.vid{margin:0 auto;max-width:330px;border-radius:18px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 14px 36px rgba(0,0,0,.11);background:#000}
 .vid video{display:block;width:100%;aspect-ratio:9/16}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;gap:32px}.vid{margin:4px auto 0}}
 .grp{margin-top:26px}
 .grp h3{font-size:15px;font-weight:700;color:var(--mute);margin-bottom:8px}
 .ck{display:grid;gap:8px}
@@ -44,8 +51,8 @@ h2{font-size:clamp(23px,6.2vw,30px);font-weight:900;line-height:1.45;text-wrap:b
 .ck input:checked{background:var(--blue);border-color:var(--blue)}
 .ck input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translateY(-1px)}
 .ck label:has(input:checked){border-color:var(--blue)}
-.cnt{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;display:flex;
- justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(20,35,60,.25)}
+.cnt{position:sticky;bottom:12px;margin-top:22px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
 .cnt b{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
 .cnt span{font-size:14px}
 .steps{display:grid;gap:0;margin-top:26px;position:relative}
@@ -76,15 +83,23 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<header><div class="w"><span class="logo">まるごとAI顧問</span><a class="btn s" href="#apply">無料診断を申し込む</a></div></header>
+<header><div class="w-hero"><span class="logo">マルゴトAI顧問</span><a class="btn s" href="#apply">無料診断を申し込む</a></div></header>
 
-<section class="hero"><div class="w">
-  <p class="k">中小企業の、毎月の事務に</p>
-  <h1>毎月くり返している手作業を、<em>AIに任せられる</em>ようにします。</h1>
-  <p class="lead">むずかしい設定はこちらで済ませ、社員のみなさんに使い方をお教えし、任せられる仕事を毎月1つずつ作っていきます。</p>
-  <a class="btn" href="#check">自社に当てはまる作業を確かめる</a>
-  <div class="vid"><video src="v/d01_invoice.mp4" controls playsinline preload="metadata" poster="v/d01_invoice.jpg"></video></div>
-  <p class="sm" style="text-align:center">請求書づくりの例（40秒）。画面の中の会社名・人名・数字は、すべて見本のデータです。</p>
+<section class="hero"><div class="w-hero hero-grid">
+  <div>
+    <h1>毎月くり返している手作業を、<em>AIに任せられる</em>ようにします。</h1>
+    <p class="lead">むずかしい設定はこちらで済ませ、社員のみなさんに使い方をお教えし、任せられる仕事を毎月1つずつ作っていきます。</p>
+    <a class="btn" href="#check">自社に当てはまる作業を確かめる</a>
+    <ul class="hero-meta">
+      <li>初回60分の無料診断</li>
+      <li>中小企業の毎月の事務に特化</li>
+      <li>最初の1か月だけで終了可</li>
+    </ul>
+  </div>
+  <div>
+    <div class="vid"><video src="v/d01_invoice.mp4" controls playsinline preload="metadata" poster="v/d01_invoice.jpg"></video></div>
+    <p class="sm" style="text-align:center">請求書づくりの例（40秒）。画面の中の会社名・人名・数字は、すべて見本のデータです。</p>
+  </div>
 </div></section>
 
 <section class="g" id="check"><div class="w">
@@ -136,7 +151,7 @@ footer a{color:inherit}
 </div></section>
 
 <footer><div class="w">
-  <p>まるごとAI顧問　｜　運営：T&amp;W合同会社　担当：代表社員 加藤 大雅</p>
+  <p>マルゴトAI顧問　｜　運営：T&amp;W合同会社　担当：代表社員 加藤 大雅</p>
   <p>お問い合わせ：<a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a></p>
   <p style="margin-top:8px">動画の音声：VOICEVOX:玄野武宏</p>
 </div></footer>
