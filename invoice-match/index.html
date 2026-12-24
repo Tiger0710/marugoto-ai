@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>請求書と発注表の突合パック｜マルゴトAI顧問（T&amp;W合同会社）</title>
+<meta name="description" content="届いた請求書PDF・紙スキャンと発注データを照合し、差額・抜け・読取迷いがある「要確認」だけ赤枠で一覧化します。会議不要、サンプル請求書3通と発注表の抜粋を送れば翌営業日に御社書式での突合デモ画面と見積をお返しします。">
+<meta property="og:title" content="請求書と発注表の突合パック｜マルゴトAI顧問">
+<meta property="og:description" content="届いた請求書と発注表を突き合わせ、差額・発注番号なし・かすれの「要確認」だけ赤枠で一覧化。会議不要の見本3通デモ診断から試せます。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://tiger0710.github.io/marugoto-ai/invoice-match/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "請求書と発注データの突合パック（マルゴトAI顧問）",
+      "serviceType": "請求書・発注データ照合および要確認抽出の構築・運用支援",
+      "provider": {
+        "@type": "Organization",
+        "name": "T&W合同会社",
+        "email": "taiga.kato@tandw-llc.com",
+        "url": "https://tandw-llc.com"
+      },
+      "areaServed": "JP",
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "毎月複数の取引先から書式の異なる請求書を受け取る中小企業の経営者・経理・購買担当"
+      },
+      "description": "取引先ごとに書式が異なる請求書（PDF・紙スキャン）と発注台帳（Excel・CSV・販売管理出力）を照合し、金額差・単価違い・発注記録なし・手書きかすれ等の項目だけを赤枠の要確認として抽出する仕組みを御社の帳票に合わせて構築します。初回は打ち合わせ不要で、サンプル請求書3通と対応する発注表の抜粋から翌営業日にデモ画面と見積を返却します。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "取引先ごとに請求書の書式がバラバラで、紙や手書きが混ざっていても使えますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい、PDFと紙のスキャン画像が混ざっていても読み取れます。かすれや手書きで文字の読み取りに迷う箇所は、勝手に推測して確定せず「要確認」として元の画像位置と一緒に出すため、人がそこだけ目視で確認できます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "今使っている会計ソフトや販売管理ソフトを入れ替える必要はありますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "入れ替えは不要です。普段お使いのExcel発注表や、販売管理・会計ソフト（freee、マネーフォワード、弥生など）から書き出したCSVをそのまま照合元として使い、確認後のデータも今のソフトへ取り込める形に整えます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AIが金額や品目を読み間違えたまま会計処理に進んでしまいませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "自動でお金を振り込んだり会計ソフトへ本登録したりはしません。発注表と1円でも差がある通、発注番号が見当たらない通、読み取りが不鮮明な通を赤枠の「要確認」として分け、最終確定は必ず担当者の方が行う設計にします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "無料のデモ診断では、本物の社内データを送らないといけませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "いいえ、社名・個人名・金額の一部を伏せたサンプル請求書3通と、それに対応する発注表の抜粋（またはダミー明細）で試せます。実データをお預かりする場合は事前に秘密保持契約（NDA）を締結し、診断と構築以外の目的およびAIの外部学習には一切使用しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "導入後に社内の業務と合わなかった場合、途中でやめられますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最初の1か月（初期設定・担当者への操作レクチャー・突合シート納品）だけで終了できます。継続保守が必要な場合のみ翌月以降をご判断いただき、納品した手順書やシートは終了後もそのまま社内でお使いいただけます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#14233c;
+  --ink2:#465269;
+  --mute:#5a6577;
+  --rule:#e3e7ee;
+  --bg:#f6f7f9;
+  --surface:#ffffff;
+  --blue:#1a61cc;
+  --blue-d:#154fa6;
+  --alert-red:#c53030;
+  --alert-bg:#fff5f5;
+  --alert-border:#e53e3e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+::selection{background:#dbeafe;color:var(--ink)}
+body{
+  font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif;
+  color:var(--ink);
+  background:var(--surface);
+  line-height:1.72;
+  font-feature-settings:'palt';
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p,li,th,td,label{word-break:auto-phrase;text-wrap:pretty}
+em{font-style:normal;color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:780px;margin:0 auto;padding:0 24px}
+
+header{
+  padding:16px 0;
+  border-bottom:1px solid var(--rule);
+  background:var(--surface);
+}
+header .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.brand{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.brand-name{
+  font-weight:900;
+  font-size:18px;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.brand-sub{
+  font-size:13px;
+  color:var(--mute);
+}
+.nav-link{
+  display:inline-block;
+  color:var(--blue);
+  font-weight:700;
+  font-size:14px;
+  text-decoration:none;
+  padding:8px 14px;
+  border:1.5px solid var(--blue);
+  border-radius:8px;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background-color .15s ease;
+}
+.nav-link:hover{background:#eff6ff}
+
+.btn-primary{
+  display:inline-block;
+  background:var(--blue);
+  color:#ffffff;
+  font-weight:700;
+  text-decoration:none;
+  border:0;
+  border-radius:10px;
+  padding:16px 28px;
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
+  text-align:center;
+  transition:background-color .15s ease;
+}
+.btn-primary:hover{background:var(--blue-d)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary.wide{display:block;width:100%}
+.btn-primary:focus-visible,.nav-link:focus-visible,a:focus-visible{
+  outline:2px solid var(--blue);
+  outline-offset:3px;
+}
+
+section{padding:48px 0}
+section.band{
+  background:var(--bg);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+h1{
+  font-size:clamp(26px,3.6vw,38px);
+  font-weight:900;
+  line-height:1.34;
+  letter-spacing:-.02em;
+}
+h2{
+  font-size:clamp(22px,3vw,29px);
+  font-weight:900;
+  line-height:1.4;
+  letter-spacing:-.015em;
+}
+.lead{
+  font-size:16px;
+  color:var(--ink2);
+  margin-top:16px;
+}
+.caption{
+  font-size:13px;
+  color:var(--mute);
+  margin-top:8px;
+}
+
+.hero{padding:40px 0 48px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(300px,1fr);
+  gap:32px;
+  align-items:center;
+}
+.hero-cta{margin-top:24px}
+.hero-points{
+  list-style:none;
+  display:grid;
+  gap:8px;
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid var(--rule);
+  font-size:14px;
+  color:var(--ink2);
+  font-weight:700;
+}
+.hero-points li{
+  padding-left:20px;
+  position:relative;
+}
+.hero-points li::before{
+  content:"✓";
+  position:absolute;
+  left:0;
+  color:var(--blue);
+  font-weight:900;
+}
+.preview-shot{
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid var(--rule);
+  background:var(--surface);
+}
+.preview-shot img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.table-scroll{
+  margin-top:24px;
+  overflow-x:auto;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--surface);
+  padding:14px 16px;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+th,td{
+  padding:12px 14px;
+  text-align:left;
+  border-bottom:1px solid var(--rule);
+  vertical-align:top;
+}
+th{
+  background:var(--bg);
+  color:var(--ink);
+  font-weight:700;
+  font-size:13px;
+  white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.row-warn{
+  outline:2px solid var(--alert-border);
+  outline-offset:-2px;
+}
+tr.row-warn td{
+  background:var(--alert-bg);
+}
+.badge-warn{
+  display:inline-block;
+  background:#ffffff;
+  color:var(--alert-red);
+  border:2px solid var(--alert-red);
+  font-weight:700;
+  font-size:13px;
+  padding:2px 8px;
+  border-radius:6px;
+  white-space:nowrap;
+}
+.diff-red{
+  display:inline-block;
+  color:var(--alert-red);
+  font-weight:700;
+  background:#ffffff;
+  border:1.5px solid var(--alert-red);
+  border-radius:6px;
+  padding:1px 8px;
+}
+.status-ok{
+  color:var(--mute);
+  font-size:13px;
+  white-space:nowrap;
+}
+
+.fit-table th{width:26%}
+.fit-table td{width:37%}
+
+.flow-list{
+  list-style:none;
+  display:grid;
+  gap:16px;
+  margin-top:24px;
+}
+.flow-list li{
+  display:grid;
+  grid-template-columns:40px 1fr;
+  gap:16px;
+  align-items:start;
+  padding:18px 20px;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--surface);
+}
+.step-num{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--blue);
+  color:#ffffff;
+  font-weight:900;
+  font-size:16px;
+  display:grid;
+  place-items:center;
+}
+.flow-list h3{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.flow-list p{
+  font-size:15px;
+  color:var(--ink2);
+}
+
+.faq-list{
+  margin-top:24px;
+  display:grid;
+  gap:12px;
+}
+.faq-item{
+  padding:18px 20px;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--surface);
+}
+.faq-item h3{
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+}
+.faq-item p{
+  font-size:15px;
+  color:var(--ink2);
+  margin-top:6px;
+}
+
+form{
+  display:grid;
+  gap:16px;
+  margin-top:24px;
+}
+form label{
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--ink);
+}
+input[type=text],input[type=email],select,textarea{
+  font:inherit;
+  font-size:16px;
+  padding:12px 14px;
+  border:1.5px solid #c5cedb;
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--ink);
+  width:100%;
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid var(--blue);
+  outline-offset:1px;
+  border-color:var(--blue);
+}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.err-msg{
+  display:none;
+  font-size:14px;
+  font-weight:700;
+  color:var(--alert-red);
+  background:var(--alert-bg);
+  border:1.5px solid var(--alert-red);
+  border-radius:8px;
+  padding:10px 12px;
+}
+.done-box{
+  display:none;
+  border:1.5px solid var(--blue);
+  border-radius:12px;
+  padding:20px;
+  margin-top:24px;
+  background:var(--surface);
+}
+.done-box h3{font-size:18px;font-weight:700}
+.done-box p{margin-top:8px;font-size:15px;color:var(--ink2)}
+
+footer{
+  padding:32px 0 48px;
+  font-size:13px;
+  color:var(--mute);
+  border-top:1px solid var(--rule);
+}
+footer a{color:var(--ink2)}
+.footer-links{
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+@media(max-width:860px){
+  section{padding:36px 0}
+  .hero{padding:32px 0 36px}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:680px){
+  header .wrap{gap:10px}
+  .brand-sub{font-size:13px}
+  .table-scroll{padding:10px 14px;overflow-x:visible}
+  table,thead,tbody,tr,th,td{display:block;width:100%}
+  .fit-table th,.fit-table td{width:100%}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  tbody tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  tbody tr:last-child{border-bottom:0}
+  tbody tr.row-warn{
+    outline:0;
+    margin:8px 0;
+    padding:12px 14px;
+    border-radius:8px;
+    background:var(--alert-bg);
+    border:2px solid var(--alert-border);
+  }
+  tbody tr.row-warn td{
+    background:transparent;
+    border:0;
+  }
+  tbody th,tbody td{border-bottom:0;padding:4px 0;white-space:normal}
+  tbody th{background:transparent;font-size:15px;color:var(--ink);padding-bottom:6px}
+  td.num{text-align:left}
+  td[data-label]::before{
+    content:attr(data-label) "：";
+    font-weight:700;
+    color:var(--mute);
+    font-size:13px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <a class="brand-name" href="../">マルゴトAI顧問</a>
+      <span class="brand-sub">請求書・発注データの突合パック（運営：T&amp;W合同会社）</span>
+    </div>
+    <a class="nav-link" href="#demo-apply">見本3通で試す</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>届いた請求書と発注表の突き合わせ、<em>差額や抜けがある分だけ</em>赤枠で出します。</h1>
+        <p class="lead">取引先ごとに書式が違うPDFや紙スキャンでも、今のExcel発注表や会計CSVと照合して一覧化します。60分の打ち合わせは不要です。サンプル請求書3通と対応する発注表の抜粋をお送りいただければ、翌営業日に御社フォーマットでの突合デモ画面と見積をメールでお返しします。</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#demo-apply">無料デモ診断を申し込む</a>
+        </div>
+        <ul class="hero-points">
+          <li>社名・個人名を伏せたサンプル3通＋発注表抜粋で診断可</li>
+          <li>freee・マネーフォワード・弥生・既存Excelの変更不要</li>
+          <li>最初の1か月（設定・操作レクチャー・納品）だけで終了可</li>
+        </ul>
+      </div>
+      <div>
+        <div class="preview-shot">
+          <img src="match-ui.jpg" alt="受領請求書28通と発注データの照合画面見本（一致26通・要確認2通を抽出）" width="1440" height="900">
+        </div>
+        <p class="caption">受領請求書と発注データの照合画面イメージ（画面内の社名・金額はすべて架空の見本データです）</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sample-output">
+    <div class="wrap">
+      <h2>人が見るのは<em>赤枠の「要確認」</em>だけになります</h2>
+      <p class="lead">金額・発注番号が一致し文字のかすれもない請求書は静かに通過させ、単価違い・発注記録なし・読取迷いの通だけを赤枠で理由付き一覧にします。</p>
+      <div class="table-scroll">
+        <table aria-label="請求書と発注データの突合見本">
+          <thead>
+            <tr>
+              <th>判定</th>
+              <th>取引先（見本）</th>
+              <th>発注番号</th>
+              <th class="num">発注額（税抜）</th>
+              <th class="num">請求額（税抜）</th>
+              <th>確認する理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-warn">
+              <td><span class="badge-warn">要確認</span></td>
+              <td data-label="取引先">三栄包装資材 株式会社</td>
+              <td data-label="発注番号">PO-2026-1184</td>
+              <td class="num" data-label="発注額（税抜）">142,000円</td>
+              <td class="num diff-red" data-label="請求額（税抜）">149,500円</td>
+              <td data-label="確認理由"><span class="diff-red">段ボールA式の単価差額（+7,500円）</span></td>
+            </tr>
+            <tr class="row-warn">
+              <td><span class="badge-warn">要確認</span></td>
+              <td data-label="取引先">東都電設工業 株式会社</td>
+              <td class="diff-red" data-label="発注番号">記載なし</td>
+              <td class="num" data-label="発注額（税抜）">未照合</td>
+              <td class="num" data-label="請求額（税抜）">88,000円</td>
+              <td data-label="確認理由"><span class="diff-red">発注台帳に該当番号なし（追加工事分）</span></td>
+            </tr>
+            <tr class="row-warn">
+              <td><span class="badge-warn">要確認</span></td>
+              <td data-label="取引先">丸和運輸倉庫</td>
+              <td data-label="発注番号">PO-2026-1201</td>
+              <td class="num" data-label="発注額（税抜）">64,000円</td>
+              <td class="num" data-label="請求額（税抜）">64,000円</td>
+              <td data-label="確認理由"><span class="diff-red">手書き備考欄にかすれあり（原本画像を表示）</span></td>
+            </tr>
+            <tr>
+              <td><span class="status-ok">一致</span></td>
+              <td data-label="取引先">北辰パーツ販売 株式会社</td>
+              <td data-label="発注番号">PO-2026-1179</td>
+              <td class="num" data-label="発注額（税抜）">315,000円</td>
+              <td class="num" data-label="請求額（税抜）">315,000円</td>
+              <td data-label="確認理由">品目・数量・単価・税区分とも一致</td>
+            </tr>
+            <tr>
+              <td><span class="status-ok">一致</span></td>
+              <td data-label="取引先">他24通（見本集計）</td>
+              <td data-label="発注番号">照合済</td>
+              <td class="num" data-label="発注額（税抜）">4,820,000円</td>
+              <td class="num" data-label="請求額（税抜）">4,820,000円</td>
+              <td data-label="確認理由">差額・読取迷いなし（確認後の仕訳CSVへ出力）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">※上の会社名・金額はすべて架空の見本データです。自動での振込実行や会計本登録は行わず、最終確定は必ずご担当者が行います。</p>
+    </div>
+  </section>
+
+  <section id="fit">
+    <div class="wrap">
+      <h2>向いている会社と、今は導入しなくてよい会社</h2>
+      <p class="lead">すべての会社に個別構築が必要なわけではありません。現在の通数と発注管理の形から、導入の向き・不向きを正直にお伝えします。</p>
+      <div class="table-scroll">
+        <table class="fit-table" aria-label="導入の向き不向き比較表">
+          <thead>
+            <tr>
+              <th>判断の軸</th>
+              <th>効果が出やすい会社（推奨）</th>
+              <th>今は導入しなくてよい会社</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>毎月の受取請求書</th>
+              <td data-label="効果が出やすい会社">月30通〜数百通あり、月末月初に複数人で目視チェックしている</td>
+              <td data-label="今は不要な会社">月20通以下で、目視でも毎月短時間で終わっている</td>
+            </tr>
+            <tr>
+              <th>取引先の書式</th>
+              <td data-label="効果が出やすい会社">仕入先・協力会社ごとにPDF、Excel印刷、紙の郵送が混在している</td>
+              <td data-label="今は不要な会社">全取引先がすでに同一のEDIや電子請求システムに統一されている</td>
+            </tr>
+            <tr>
+              <th>照合する元データ</th>
+              <td data-label="効果が出やすい会社">発注表（Excel・スプレッドシート）や販売管理CSVが手元にある</td>
+              <td data-label="今は不要な会社">口頭発注のみで、比較元になる発注メモや単価表が一切残っていない</td>
+            </tr>
+            <tr>
+              <th>社内システムの扱い</th>
+              <td data-label="効果が出やすい会社">今の会計ソフトや販売管理を変えず、突合と入力前チェックだけ楽にしたい</td>
+              <td data-label="今は不要な会社">基幹システム全体をゼロからフルスクラッチで作り直したい</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="flow">
+    <div class="wrap-narrow">
+      <h2>会議なしで試せる3ステップ</h2>
+      <p class="lead">日中の長いオンライン商談は不要です。実際の帳票で動くかどうかを、契約前にメールだけで確かめられます。</p>
+      <ol class="flow-list">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <h3>フォームから申し込む（所要2分）</h3>
+            <p>下のフォームに会社名・ご担当者名・メールアドレスをご入力ください。折り返し、見本送付用の専用案内メールをお送りします。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <h3>サンプル請求書3通と発注表の抜粋を送る</h3>
+            <p>社名・個人名・金額の一部を伏せたサンプル請求書3通と、それに対応する発注表の抜粋（またはダミー明細）をお送りください。実データで試す場合は先に秘密保持契約を結びます。</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <h3>翌営業日にデモ画面と見積をメールでお届け</h3>
+            <p>御社の項目に合わせた突合結果画面（確認シートまたは操作動画）と、初期設定・1か月導入の確定見積をお送りします。売り込みの電話はいたしません。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap-narrow">
+      <h2>よくあるご質問</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>取引先ごとに請求書の書式がバラバラで、紙や手書きが混ざっていても使えますか？</h3>
+          <p>はい、PDFと紙のスキャン画像が混ざっていても読み取れます。かすれや手書きで文字の読み取りに迷う箇所は、勝手に推測して確定せず「要確認」として元の画像位置と一緒に出すため、人がそこだけ目視で確認できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>今使っている会計ソフトや販売管理ソフトを入れ替える必要はありますか？</h3>
+          <p>入れ替えは不要です。普段お使いのExcel発注表や、販売管理・会計ソフト（freee、マネーフォワード、弥生など）から書き出したCSVをそのまま照合元として使い、確認後のデータも今のソフトへ取り込める形に整えます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>AIが金額や品目を読み間違えたまま会計処理に進んでしまいませんか？</h3>
+          <p>自動でお金を振り込んだり会計ソフトへ本登録したりはしません。発注表と1円でも差がある通、発注番号が見当たらない通、読み取りが不鮮明な通を赤枠の「要確認」として分け、最終確定は必ず担当者の方が行う設計にします。</p>
+        </div>
+        <div class="faq-item">
+          <h3>無料のデモ診断では、本物の社内データを送らないといけませんか？</h3>
+          <p>いいえ、社名・個人名・金額の一部を伏せたサンプル請求書3通と、それに対応する発注表の抜粋（またはダミー明細）で試せます。実データをお預かりする場合は事前に秘密保持契約（NDA）を締結し、診断と構築以外の目的およびAIの外部学習には一切使用しません。</p>
+        </div>
+        <div class="faq-item">
+          <h3>導入後に社内の業務と合わなかった場合、途中でやめられますか？</h3>
+          <p>最初の1か月（初期設定・担当者への操作レクチャー・突合シート納品）だけで終了できます。継続保守が必要な場合のみ翌月以降をご判断いただき、納品した手順書やシートは終了後もそのまま社内でお使いいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="demo-apply">
+    <div class="wrap-narrow">
+      <h2>見本3通の無料デモ診断を申し込む</h2>
+      <p class="lead">1営業日以内に、見本ファイルの送付手順をメールでお送りします。オンライン会議の予約やご契約の義務はありません。</p>
+      <form id="demo-form" method="post" action="#demo-apply" novalidate>
+        <label>会社名
+          <input type="text" name="company" required autocomplete="organization">
+        </label>
+        <label>ご担当者名
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label>メールアドレス
+          <input type="email" name="email" required autocomplete="email" inputmode="email">
+        </label>
+        <label>毎月の受取請求書の目安
+          <select name="volume">
+            <option value="月30〜99通">月30〜99通</option>
+            <option value="月100〜299通">月100〜299通</option>
+            <option value="月300通以上">月300通以上</option>
+            <option value="月29通以下・その他">月29通以下・その他</option>
+          </select>
+        </label>
+        <label>現在の発注管理・気になっている点（任意）
+          <textarea name="memo" placeholder="例：Excelの発注台帳と、月末に届く約80社のPDF・紙請求書を2人で照合している"></textarea>
+        </label>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="err-msg" id="err" role="alert"></p>
+        <button class="btn-primary wide" id="submit-btn" type="submit">無料デモ診断を申し込む</button>
+        <p class="caption">※フォーム未接続時はお使いのメール作成画面が起動します。ご入力内容はデモ診断のご案内・結果返却のみに使用し、営業電話は行いません。</p>
+      </form>
+      <div class="done-box" id="done" aria-live="polite">
+        <h3 id="done-title">送信手続きのご案内</h3>
+        <p id="done-desc"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>マルゴトAI顧問（請求書・発注データ突合パック）</p>
+    <p>運営：T&amp;W合同会社（代表社員 加藤 大雅）　所在地：東京都千代田区九段南3丁目7番10-1101号</p>
+    <div class="footer-links">
+      <span>メール：<a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a></span>
+      <span id="phone-slot" style="display:none">電話受付（AI自動応答）：<a id="phone-link" href="#"></a></span>
+      <span><a href="../">マルゴトAI顧問 トップへ戻る</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script>
+(() => {
+  const C = window.FORM_CONFIG || {};
+  if (C.phone) {
+    const slot = document.getElementById('phone-slot');
+    const link = document.getElementById('phone-link');
+    link.textContent = C.phone;
+    link.href = 'tel:' + C.phone.replace(/[^0-9+]/g, '');
+    slot.style.display = 'inline';
+  }
+  const params = new URLSearchParams(location.search);
+  const attrKeys = ['from', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'yclid', 'fbclid'];
+  const attrParts = [];
+  for (const k of attrKeys) {
+    const v = (params.get(k) || '').trim();
+    if (v) attrParts.push(k + '=' + v.slice(0, 80));
+  }
+  const src = attrParts.length ? attrParts.join(' / ') : 'invoice-lp';
+  const form = document.getElementById('demo-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const err = document.getElementById('err');
+  const doneBox = document.getElementById('done');
+  const doneTitle = document.getElementById('done-title');
+  const doneDesc = document.getElementById('done-desc');
+  let submitting = false;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitting) return;
+    err.style.display = 'none';
+    const val = (k) => (form.elements[k] ? form.elements[k].value.trim() : '');
+    if (val('website')) return;
+    if (!val('company') || !val('name') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) {
+      err.textContent = '会社名・ご担当者名・メールアドレスを正しくご入力ください。';
+      err.style.display = 'block';
+      return;
+    }
+    const detail = [
+      '【希望メニュー】請求書・発注データの突合（見本3通デモ診断）',
+      '【毎月の請求書目安】' + val('volume'),
+      val('memo') ? '【現状・メモ】' + val('memo') : '',
+      '【流入元】' + src
+    ].filter(Boolean).join('\n');
+
+    if (C.action && C.fields) {
+      submitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送信中...';
+      const body = new URLSearchParams();
+      body.set(C.fields.company, val('company'));
+      body.set(C.fields.name, val('name'));
+      body.set(C.fields.email, val('email'));
+      body.set(C.fields.memo, detail);
+      fetch(C.action, { method: 'POST', mode: 'no-cors', body })
+        .then(() => {
+          window.dispatchEvent(new CustomEvent('marugoto:lead_submitted', {
+            detail: { channel: 'form', source: src, volume: val('volume') }
+          }));
+          form.style.display = 'none';
+          doneTitle.textContent = 'お申し込みデータを送信しました';
+          doneDesc.textContent = '1営業日以内に、ご入力いただいたメールアドレスへ見本送付のご案内をお送りします。万一メールが届かない場合は taiga.kato@tandw-llc.com までご連絡ください。';
+          doneBox.style.display = 'block';
+        })
+        .catch(() => {
+          submitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = '無料デモ診断を申し込む';
+          err.textContent = '送信できませんでした。お手数ですが taiga.kato@tandw-llc.com 宛てに直接メールをお送りください。';
+          err.style.display = 'block';
+        });
+    } else {
+      const subject = '【無料デモ診断】請求書・発注データの突合（' + val('company') + '）';
+      const mailBody = '会社名：' + val('company') + '\nご担当者名：' + val('name') + '\nメール：' + val('email') + '\n\n' + detail;
+      doneTitle.textContent = 'メール作成画面を開きました';
+      doneDesc.textContent = '起動したメール画面で内容をご確認のうえ、そのまま送信してください。メール画面が開かない場合は taiga.kato@tandw-llc.com 宛てに直接ご連絡ください。';
+      doneBox.style.display = 'block';
+      location.href = 'mailto:taiga.kato@tandw-llc.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(mailBody);
+    }
+  });
+})();
+</script>
+</body>
+</html>
